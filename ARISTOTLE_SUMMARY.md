@@ -1,0 +1,11 @@
+# Summary of changes for run 7a6c8811-6d62-4c51-8982-6bc908277860
+I formalized the group-theoretic argument behind the claim that the Rubik's Cube group is directly indecomposable, in `RequestProject/Main.lean`. The file builds cleanly with no `sorry` and every result depends only on the standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+What is proved (all in namespace `RubikIndecomposable`):
+
+- `commutator_le_of_center_sup_eq_top`: if a central subgroup `H` and a normal subgroup `K` satisfy `H ⊔ K = ⊤`, then `[G,G] ≤ K` (the quotient `G/K` is abelian).
+- `trivial_of_map_eq_top`: the key one-sided step of the argument — if `K` maps onto all of the quotient, then `H` is trivial.
+- `indecomposable_of_structure` (the core theorem): for any group `G` with a surjection `f : G →* Q` with abelian kernel — the role of `G ↠ G/N ≅ P` with `N ≅ C₃⁷ × C₂¹¹` abelian — such that (i) any two commuting normal subgroups of `Q` whose join is `Q` cannot both be proper, (ii) `Z(Q) = 1`, and (iii) `Z(G) ≤ [G,G]`, every internal direct product decomposition `G = H × K` (with `H,K` normal, `H ⊓ K = ⊥`, `H ⊔ K = ⊤`) has `H = ⊥` or `K = ⊥`. This is exactly the logical content of the supplied proof (projection to `P`, classification step, `Z(P)=1`, and `Z(G) ≤ [G,G]`).
+- `semidirectProduct_indecomposable`: the specialization to a semidirect product `N ⋊[φ] P` with `N` abelian — precisely the structural shape `G = N ⋊ P` of the Rubik's Cube group — deriving direct indecomposability from the same three structural hypotheses.
+
+Scope note (stated transparently in the file's module docstring): the three structural inputs are exactly the facts the informal proof cites as the "known structure of G" — the normal-subgroup lattice of `P = {(σ,τ) ∈ S₈ × S₁₂ | sgn σ = sgn τ}`, the triviality of `Z(P)`, and the superflip lying in `[G,G]`. These are kept as hypotheses rather than re-derived: proving the normal-subgroup classification of `P` requires the simplicity of `A₈` and `A₁₂`, which is not currently available in Mathlib (only `A₅` is proved simple there). Everything else — the entire deductive argument turning that known structure into direct indecomposability — is fully formalized and verified.
